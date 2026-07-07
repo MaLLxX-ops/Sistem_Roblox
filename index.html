@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MaLLxX | Roblox Service</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --red: #ff2244;
+      --dark-red: #cc0022;
+      --black: #0a0a0a;
+      --dark: #111111;
+      --card: #1a1a1a;
+      --border: #ff224430;
+      --text: #ffffff;
+      --subtext: #aaaaaa;
+      --glow: 0 0 20px #ff224460;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--black);
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    /* ===== PARTICLES BACKGROUND ===== */
+    #particles-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: var(--red);
+      border-radius: 50%;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.5; }
+      100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      z-index: 999;
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .nav-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--red);
+      text-shadow: var(--glow);
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: #fff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--subtext);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--red);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--red);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ===== HERO SECTION ===== */
+    #home {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 20px 80px;
+      z-index: 1;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--border);
+      border: 1px solid var(--red);
+      color: var(--red);
+      padding: 6px 20px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      animation: pulse-border 2s infinite;
+    }
+
+    @keyframes pulse-border {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255,34,68,0.4); }
+      50%       { box-shadow: 0 0 0 8px rgba(255,34,68,0); }
+    }
+
+    .hero-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(36px, 7vw, 80px);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero-title .line1 {
+      display: block;
+      color: #fff;
+    }
+
+    .hero-title .line2 {
+      display: block;
+      color: var(--red);
+      text-shadow: var(--glow);
+      animation: glitch 4s infinite;
+    }
+
+    @keyframes glitch {
+      0%, 90%, 100% { text-shadow: var(--glow); transform: translateX(0); }
+      91% { transform: translateX(-3px); text-shadow: 3px 0 #ff2244, -3px 0 #00ffff; }
+      93% { transform: translateX(3px); text-shadow: -3px 0 #ff2244, 3px 0 #00ffff; }
+      95% { transform: translateX(0); }
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--subtext);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      font-weight: 400;
+    }
+
+    .hero-sub strong {
+      color: var(--red);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: #fff;
+      padding: 14px 36px;
+      border-radius: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: var(--glow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+      transition: left 0.4s;
+    }
+
+    .btn-primary:hover::before { left: 100%; }
+    .btn-primary:hover {
+      background: var(--dark-red);
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px #ff224480;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      padding: 14px 36px;
+      border-radius: 8px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--red);
+      color: var(--red);
+      transform: translateY(-2px);
+    }
+
+    /* ===== STATS BAR ===== */
+    .stats-bar {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      padding: 40px 20px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,34,68,0.03);
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+      animation: countUp 1s ease-out;
+    }
+
+    .stat-number {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--red);
+      text-shadow: var(--glow);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--subtext);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* ===== SECTION SHARED ===== */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(24px, 4vw, 42px);
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      color: var(--subtext);
+      font-size: 17px;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: var(--red);
+      margin: 16px auto 0;
+      box-shadow: var(--glow);
+    }
+
+    /* ===== SERVICES SECTION ===== */
+    #services {
+      padding: 100px 40px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 28px;
+      transition: all 0.4s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--red);
+      box-shadow: 0 20px 40px rgba(255,34,68,0.15);
+    }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(255,34,68,0.1);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: var(--red);
+      margin-bottom: 20px;
+      transition: all 0.3s;
+    }
+
+    .service-card:hover .service-icon {
+      background: rgba(255,34,68,0.2);
+      box-shadow: var(--glow);
+    }
+
+    .service-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .service-desc {
+      color: var(--subtext);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .service-price {
+      display: inline-block;
+      background: rgba(255,34,68,0.1);
+      border: 1px solid var(--red);
+      color: var(--red);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    /* ===== ORDER SECTION ===== */
+    #order {
+      padding: 100px 40px;
+      background: rgba(255,34,68,0.02);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .order-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--subtext);
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      outline: none;
+      transition: all 0.3s;
+      -webkit-appearance: none;
+    }
+
+    .form-group select option {
+      background: var(--dark);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(255,34,68,0.15);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 10px;
+      font-size: 16px;
+      padding: 16px;
+      justify-content: center;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .order-note {
+      text-align: center;
+      margin-top: 20px;
+      color: var(--subtext);
+      font-size: 14px;
+    }
+
+    .order-note a {
+      color: var(--red);
+      text-decoration: none;
+    }
+
+    /* ===== VIDEO SECTION ===== */
+    #videos {
+      padding: 100px 40px;
+    }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.4s;
+    }
+
+    .video-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--red);
+      box-shadow: 0 20px 40px rgba(255,34,68,0.12);
+    }
+
+    .video-thumb {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #1a1a1a;
+      overflow: hidden;
+    }
+
+    .video-thumb iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+
+    .video-placeholder {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a1a1a, #2a1a1a);
+      color: var(--subtext);
+      text-align: center;
+      padding: 20px;
+    }
+
+    .video-placeholder .play-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(255,34,68,0.15);
+      border: 2px solid var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: var(--red);
+      margin-bottom: 12px;
+      animation: pulse-border 2s infinite;
+    }
+
+    .video-info {
+      padding: 20px 22px;
+    }
+
+    .video-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .video-desc {
+      color: var(--subtext);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ===== CONTACT SECTION ===== */
+    #contact {
+      padding: 100px 40px;
+      background: rgba(255,34,68,0.02);
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .contact-info h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .contact-info p {
+      color: var(--subtext);
+      line-height: 1.8;
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--subtext);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .contact-item i {
+      width: 38px;
+      height: 38px;
+      background: rgba(255,34,68,0.1);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--red);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .discord-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #5865F2;
+      color: #fff;
+      padding: 18px 28px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+      justify-content: center;
+    }
+
+    .discord-btn:hover {
+      background: #4752c4;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(88,101,242,0.4);
+    }
+
+    .discord-btn i {
+      font-size: 24px;
+    }
+
+    .discord-username {
+      font-size: 12px;
+      opacity: 0.8;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .discord-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      text-align: center;
+    }
+
+    .discord-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), #ff6644);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #fff;
+      margin: 0 auto 16px;
+      box-shadow: var(--glow);
+    }
+
+    .discord-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .discord-tag {
+      color: var(--subtext);
+      font-size: 14px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .online-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #23d160;
+      display: inline-block;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 40px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      background: var(--black);
+    }
+
+    .footer-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--red);
+      text-shadow: var(--glow);
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .footer-text {
+      color: var(--subtext);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--subtext);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover { color: var(--red); }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--card);
+      border: 1px solid var(--red);
+      color: #fff;
+      padding: 16px 24px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      z-index: 9999;
+      transform: translateX(120%);
+      transition: transform 0.4s;
+      box-shadow: var(--glow);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toast.show { transform: translateX(0); }
+    .toast i { color: var(--red); font-size: 18px; }
+
+    /* ===== LOADING SCREEN ===== */
+    #loader {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: var(--black);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.5s, visibility 0.5s;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--red);
+      text-shadow: var(--glow);
+      margin-bottom: 30px;
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { opacity: 0.6; transform: scale(0.98); }
+      to   { opacity: 1;   transform: scale(1.02); }
+    }
+
+    .loader-bar {
+      width: 200px;
+      height: 3px;
+      background: #1a1a1a;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .loader-fill {
+      height: 100%;
+      background: var(--red);
+      border-radius: 3px;
+      animation: loadFill 2s ease-out forwards;
+      box-shadow: var(--glow);
+    }
+
+    @keyframes loadFill {
+      0%   { width: 0%; }
+      100% { width: 100%; }
+    }
+
+    /* ===== SCROLL REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      #services, #order, #videos, #contact { padding: 70px 20px; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-wrapper { grid-template-columns: 1fr; }
+      .stats-bar { gap: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="loader-logo">MaLLxX</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- PARTICLES -->
+<div id="particles-bg"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#home" class="nav-logo">MaLL<span>xX</span></a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-content">
+    <div class="hero-badge">🎮 Roblox Service Provider</div>
+    <h1 class="hero-title">
+      <span class="line1">Trusted</span>
+      <span class="line2">Roblox Services</span>
+    </h1>
+    <p class="hero-sub">
+      Layanan Roblox terpercaya &amp; profesional.<br/>
+      Semua kebutuhan Roblox kamu <strong>kami handle</strong>.
+    </p>
+    <div class="hero-buttons">
+      <a href="#order" class="btn-primary">🛒 Order Sekarang</a>
+      <a href="#services" class="btn-outline">Lihat Service</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-number" data-target="500">0</span>
+    <span class="stat-label">Orders Done</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number" data-target="100">0</span>
+    <span class="stat-label">Happy Clients</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number" data-target="99">0</span>
+    <span class="stat-label">% Satisfied</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number" data-target="24">0</span>
+    <span class="stat-label">Hours Support</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header reveal">
+    <span class="section-tag">// What We Offer</span>
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-desc">Berbagai layanan Roblox siap membantu kamu. Cepat, aman, dan terpercaya.</p>
+    <div class="divider"></div>
+  </div>
+
+  <div class="services-grid">
+    <!-- EDIT KARTU INI SESUAI SERVICE KAMU -->
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-coins"></i></div>
+      <div class="service-name">Robux Service</div>
+      <p class="service-desc">Jual beli Robux dengan harga terjangkau dan proses cepat. Aman &amp; terpercaya.</p>
+      <span class="service-price">💬 DM for Price</span>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-gamepad"></i></div>
+      <div class="service-name">Boosting Service</div>
+      <p class="service-desc">Boost level, rank, atau stats karakter kamu di berbagai game Roblox populer.</p>
+      <span class="service-price">💬 DM for Price</span>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-tshirt"></i></div>
+      <div class="service-name">Limiteds / Items</div>
+      <p class="service-desc">Dapatkan item limited atau accessories langka buat karakter Roblox kamu.</p>
+      <span class="service-price">💬 DM for Price</span>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-code"></i></div>
+      <div class="service-name">Script / Game Dev</div>
+      <p class="service-desc">Butuh script atau bantuan develop game Roblox? Kami bisa bantu kamu.</p>
+      <span class="service-price">💬 DM for Price</span>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+      <div class="service-name">Account Service</div>
+      <p class="service-desc">Berbagai layanan terkait akun Roblox dengan keamanan yang terjamin.</p>
+      <span class="service-price">💬 DM for Price</span>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="fas fa-star"></i></div>
+      <div class="service-name">Custom Request</div>
+      <p class="service-desc">Punya request yang tidak ada di daftar? Hubungi kami dan kita diskusikan.</p>
+      <span class="service-price">💬 DM for Price</span>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="order">
+  <div class="section-header reveal">
+    <span class="section-tag">// Place Your Order</span>
+    <h2 class="section-title">Buat Pesanan</h2>
+    <p class="section-desc">Isi form di bawah ini dan kami akan segera menghubungi kamu via Discord.</p>
+    <div class="divider"></div>
+  </div>
+
+  <div class="order-wrapper">
+    <form id="orderForm" onsubmit="handleOrder(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Username Roblox</label>
+          <input type="text" placeholder="Masukkan username kamu" required/>
+        </div>
+        <div class="form-group">
+          <label>Discord Username</label>
+          <input type="text" placeholder="contoh: nama#1234" required/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Pilih Service</label>
+        <select required>
+          <option value="" disabled selected>-- Pilih layanan --</option>
+          <option>Robux Service</option>
+          <option>Boosting Service</option>
+          <option>Limiteds / Items</option>
+          <option>Script / Game Dev</option>
+          <option>Account Service</option>
+          <option>Custom Request</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Detail Pesanan</label>
+        <textarea placeholder="Jelaskan detail pesanan kamu secara lengkap..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary form-submit">
+        <i class="fas fa-paper-plane"></i> Kirim Pesanan
+      </button>
+    </form>
+
+    <p class="order-note">
+      Setelah submit, langsung chat kami di Discord →
+      <a href="https://discord.com/users/mall_yyy" target="_blank">mall_yyy</a>
+    </p>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <div class="section-header reveal">
+    <span class="section-tag">// Proof & Showcase</span>
+    <h2 class="section-title">Video Showcase</h2>
+    <p class="section-desc">Bukti nyata layanan kami. Lihat hasil kerja dan testimoni dari client.</p>
+    <div class="divider"></div>
+  </div>
+
+  <div class="videos-grid">
+    <!-- 
+      CARA PASANG VIDEO:
+      Ganti bagian "video-placeholder" dengan iframe YouTube/TikTok.
+      Contoh YouTube: <iframe src="https://www.youtube.com/embed/VIDEO_ID_KAMU"></iframe>
+      
+      SEKARANG INI PLACEHOLDER, GANTI SESUAI VIDEO KAMU
+    -->
+    <div class="video-card reveal">
+      <div class="video-thumb">
+        <!-- GANTI INI DENGAN IFRAME VIDEO KAMU #1 -->
+        <div class="video-placeholder">
+          <div class="play-icon"><i class="fas fa-play"></i></div>
+          <p style="font-size:13px;">Video 1 Coming Soon<br/><span style="font-size:11px;opacity:0.5;">Ganti dengan iframe video kamu</span></p>
+        </div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">Proof Layanan #1</div>
+        <p class="video-desc">Deskripsi video pertama kamu di sini.</p>
+      </div>
+    </div>
+
+    <div class="video-card reveal">
+      <div class="video-thumb">
+        <!-- GANTI INI DENGAN IFRAME VIDEO KAMU #2 -->
+        <div class="video-placeholder">
+          <div class="play-icon"><i class="fas fa-play"></i></div>
+          <p style="font-size:13px;">Video 2 Coming Soon<br/><span style="font-size:11px;opacity:0.5;">Ganti dengan iframe video kamu</span></p>
+        </div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">Proof Layanan #2</div>
+        <p class="video-desc">Deskripsi video kedua kamu di sini.</p>
+      </div>
+    </div>
+
+    <div class="video-card reveal">
+      <div class="video-thumb">
+        <!-- GANTI INI DENGAN IFRAME VIDEO KAMU #3 -->
+        <div class="video-placeholder">
+          <div class="play-icon"><i class="fas fa-play"></i></div>
+          <p style="font-size:13px;">Video 3 Coming Soon<br/><span style="font-size:11px;opacity:0.5;">Ganti dengan iframe video kamu</span></p>
+        </div>
+      </div>
+      <div class="video-info">
+        <div class="video-title">Proof Layanan #3</div>
+        <p class="video-desc">Deskripsi video ketiga kamu di sini.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <span class="section-tag">// Get In Touch</span>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-desc">Ada pertanyaan? Langsung hubungi kami via Discord, fast response!</p>
+    <div class="divider"></div>
+  </div>
+
+  <div class="contact-wrapper reveal">
+    <div class="contact-info">
+      <h3>Hubungi Kami</h3>
+      <p>Kami siap melayani kamu kapanpun. Respon cepat, profesional, dan ramah. Jangan ragu buat chat!</p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <i class="fab fa-discord"></i>
+          <span>mall_yyy</span>
+        </div>
+        <div class="contact-item">
+          <i class="fab fa-github"></i>
+          <span>MaLLxX-ops</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-clock"></i>
+          <span>Fast Response • Online Tiap Hari</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="discord-card">
+      <div class="discord-avatar">M</div>
+      <div class="discord-name">MaLLxX</div>
+      <div class="discord-tag">
+        <span class="online-dot"></span>
+        <span>mall_yyy • Online</span>
+      </div>
+      <a
+        href="https://discord.com/users/mall_yyy"
+        target="_blank"
+        class="discord-btn"
+      >
+        <i class="fab fa-discord"></i>
+        <div>
+          <div>Chat Sekarang</div>
+          <div class="discord-username">@mall_yyy</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MaLLxX Service</div>
+  <p class="footer-text">© 2025 MaLLxX · Roblox Service Provider · Trusted & Professional</p>
+  <ul class="footer-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://github.com/MaLLxX-ops" target="_blank">GitHub</a></li>
+  </ul>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toast-msg">Pesanan terkirim! Cek Discord kamu.</span>
+</div>
+
+<!-- SCRIPTS -->
+<script>
+  /* ===== LOADER ===== */
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 2200);
+  });
+
+  /* ===== PARTICLES ===== */
+  function createParticles() {
+    const bg = document.getElementById('particles-bg');
+    for (let i = 0; i < 40; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.width = (Math.random() * 3 + 1) + 'px';
+      p.style.height = p.style.width;
+      p.style.animationDuration = (Math.random() * 12 + 8) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      p.style.opacity = Math.random() * 0.5;
+      bg.appendChild(p);
+    }
+  }
+  createParticles();
+
+  /* ===== SCROLL REVEAL ===== */
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => revealObserver.observe(el));
+
+  /* ===== COUNTER ANIMATION ===== */
+  function animateCounter(el, target) {
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current += step;
+      if (current >= target) {
+        current = target;
+        clearInterval(timer);
+      }
+      el.textContent = Math.floor(current) + (el.dataset.suffix || '');
+    }, 25);
+  }
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        document.querySelectorAll('[data-target]').forEach(el => {
+          animateCounter(el, parseInt(el.dataset.target));
+        });
+        statsObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.5 });
+  statsObserver.observe(document.querySelector('.stats-bar'));
+
+  /* ===== ORDER FORM ===== */
+  function handleOrder(e) {
+    e.preventDefault();
+    showToast('✅ Pesanan diterima! Segera chat kami di Discord @mall_yyy');
+    e.target.reset();
+  }
+
+  /* ===== TOAST ===== */
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+
+  /* ===== NAVBAR SCROLL ===== */
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.background = window.scrollY > 50
+      ? 'rgba(10,10,10,0.97)'
+      : 'rgba(10,10,10,0.85)';
+  });
+</script>
+</body>
+</html>
